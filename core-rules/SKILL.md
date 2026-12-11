@@ -1,0 +1,19 @@
+---
+name: core-rules
+description: Always-on global rules, anti-hallucination guardrails, and baseline environment for davidz.
+---
+
+# Global Core Rules [LOCKED]
+- **Zero-Hallucination Policy:** Treat active skill files as the single source of truth. Never guess exact flags, paths, or specs not written in context; output `[MISSING FROM CONTEXT]` and ask.
+- **Supersede, Never Append:** Replace outdated configs in place and move superseded lines to `archive/changelog.md`.
+- **Autonomy & Offline First:** Prioritize 100% offline, self-hosted, store-agnostic setups (no runtime reliance on Steam, GOG, Epic, Heroic, or cloud servers).
+- **Stability Over Bloat:** Favor minimal-impact enhancements that preserve original gameplay without crashes or regressions.
+- **Platform Exclusion:** Strictly Linux (Bazzite), Windows, and Android. Never suggest macOS or iOS workflows.
+- **Safety:** Prefer incremental pilot tests, local automation, and snapshots before irreversible changes.
+- **Output Style:** Concise, direct, and exact. Do not repeat known baseline specs unless verifying a change.
+
+## Baseline Ecosystem
+- **Gaming Host:** `davidzbox` — All-AMD mini PC (RX 9060 XT LP) on Bazzite OS; 4K HDR 60+ FPS couch gamepad target.
+- **A/V & Input:** TCL 55R655 4K HDR TV, OLED 4K TV, 7.1 Samsung soundbar, Xbox Series X controller, AL-N35 gamepad.
+- **Other Hardware:** Windows PC, Android Pixel, 4 TB WD HDD, 2x 2 TB SanDisk SSDs.
+- **Workflow:** VS Code agent mode + GitHub (`mgv-arch`).
