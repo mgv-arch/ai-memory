@@ -1,7 +1,7 @@
 ---
-
-## name: fe4-fe8-reforged-ltmaker-bazzite
+name: emulation
 description: Use ONLY when explicitly invoked with /fe4-fe8-reforged-ltmaker-bazzite or when the user is working specifically on building or playing the unified Fire Emblem FE4–FE8 Sacred Stones Reforged-style suite in LT-Maker (or playable 4K Bazzite builds) on their full-AMD Bazzite OS PC. Do not activate for unrelated topics.
+---
 
 # Fire Emblem FE4–FE8 Reforged (LT-Maker / Bazzite OS) — Ground Truth
 

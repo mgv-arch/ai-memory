@@ -1,7 +1,7 @@
 ---
-
-## name: bazzite-fe-gba-4k-hdr
-description: Use ONLY when explicitly invoked with /bazzite-fe-gba-4k-hdr or when the user is working specifically on the Bazzite 4K HDR RetroArch/Gamescope GBA setup (Fire Emblem: The Sacred Stones Reforged) or FEBuilderGBA hybrid modding for FE4-FE8. Do not activate for unrelated topics.
+name: gaming-pc
+description: "Use ONLY when explicitly invoked with /bazzite-fe-gba-4k-hdr or when the user is working specifically on the Bazzite 4K HDR RetroArch/Gamescope GBA setup (Fire Emblem: The Sacred Stones Reforged) or FEBuilderGBA hybrid modding for FE4-FE8. Do not activate for unrelated topics."
+---
 
 # Bazzite 4K HDR GBA & Fire Emblem Modding — Ground Truth
 

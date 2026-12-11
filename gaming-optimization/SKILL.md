@@ -1,7 +1,7 @@
 ---
-
-## name: witcher3-v501b-tcl55r655-settings
-description: Use ONLY when explicitly invoked with /witcher3-v501b-tcl55r655-settings or when the user is working specifically on The Witcher 3: Wild Hunt — Remastered (v5.01b) settings for couch gamepad gameplay on a TCL 55R655 TV and 7.1 Samsung soundbar. Do not activate for unrelated topics.
+name: gaming-optimization
+description: "Use ONLY when explicitly invoked with /witcher3-v501b-tcl55r655-settings or when the user is working specifically on The Witcher 3: Wild Hunt — Remastered (v5.01b) settings for couch gamepad gameplay on a TCL 55R655 TV and 7.1 Samsung soundbar. Do not activate for unrelated topics."
+---
 
 # The Witcher 3: Wild Hunt — Remastered (v5.01b) Couch Optimization — Ground Truth
 

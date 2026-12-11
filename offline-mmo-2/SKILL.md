@@ -1,7 +1,7 @@
 ---
-
-## name: wow-forever-local-server
+name: offline-mmo-2
 description: Use ONLY when explicitly invoked with /wow-forever-local-server or when the user is working specifically on building, updating, optimizing, or playing the locally hosted offline World of Warcraft Forever server (TrinityCore + Playerbots, 4K HDR couch setup, and automated snapshot/rollback pipeline). Do not activate for unrelated topics.
+---
 
 # WoW Forever Local Offline Server — Ground Truth
 
