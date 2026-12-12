@@ -1,5 +1,5 @@
 ---
-name: offline-mmo
+name: jx2-offline-mmo
 description: Use ONLY when explicitly invoked with /jx2-bazzite-offline-remaster or when the user is working specifically on the offline localhost Justice Xwar 2 (JX2 Sabay) private server, Bazzite OS KVM/Wine setup, 5-sect companion party, or stability-first remaster. Do not activate for unrelated topics.
 ---
 
