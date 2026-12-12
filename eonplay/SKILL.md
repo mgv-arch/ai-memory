@@ -22,6 +22,7 @@ description: Use ONLY when explicitly invoked with /eonplay or when working spec
 - **Runner Rules (`eonplay_core/runners.py`):** 4K 120Hz HDR VRR Gamescope + idle inhibit; auto-injects `DXVK_HDR=1` & `ENABLE_HDR_WSI=1` when `gamescope.hdr` is true; never forces `PROTON_ENABLE_WAYLAND=1` inside Gamescope; defaults `UMU_RUNTIME_UPDATE=0` offline (`allow_runtime_update=True` only for installers).
 - **UI & Controller (`eonplay_ui/`):** `app.py`, `controller.py` (SDL2 Xbox/AL-N35 worker thread, 0.35 deadzone, hold-repeat, hot-plug), `library_model.py`, `launcher_bridge.py`, `manage_bridge.py`, `art_cache.py` (`.webp`), `qml/` (`Main`, `GameTile`, `HeroBackdrop`, `ManageDrawer`, `InstallWizardDialog`, `AddGameDialog`, `SnapshotDialog`, `ControllerRouter`, `ControllerHintBar`, `FeedbackDialog`).
 - **Installer & Snapshots:** `eonplay_core/installer.py` (`PathOfExile2Installer.exe` provisioning, `.exe` candidate auto-ranking, in-place registration) + `eonplay_core/snapshots.py`.
+- **Auto-Scan (`eonplay_core/autoscan.py`):** One-button `Auto-Scan Drives (A)` on empty state and Manage Drawer scans local/media drives, registers offline games in-place (with non-moving wrappers for multi-ROM folders), and updates `~/.eonplay/couch_roots.json`.
 
 ## Verification Gate
 - `.venv/bin/python -m eonplay_ui.app --preview --smoke-test`
