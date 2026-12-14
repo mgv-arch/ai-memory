@@ -1,0 +1,9 @@
+slug,title,platform,status,acquisition,preservation_priority,target_runner,notes
+path_of_exile_2,Path of Exile 2,pc,playing,standalone,P1,umu,"4K VRR Direct Wayland 72 FPS golden setup (/game-poe2)"
+the_witcher_3_wild_hunt,The Witcher 3: Wild Hunt - Remastered,pc,owned,gog,P1,umu,"v5.01b 4K HDR 60 FPS couch settings (/game-witcher3)"
+fire_emblem_the_sacred_stones,Fire Emblem: The Sacred Stones Reforged,gba,installed,rom,P1,flatpak_retroarch,"4K HDR mGBA mmpx-ex.slangp + FEBuilderGBA Option 1 (/game-fe)"
+jx2_sabay_offline,Justice Xwar 2 (JX2 Sabay Offline),pc,watchlist,private_server,P1,script,"Bazzite KVM + Wine + 5-sect xvfb-run party (/game-jx2)"
+wow_forever_offline,World of Warcraft Forever (Offline),pc,watchlist,private_server,P1,script,"TrinityCore + Playerbots + ConsolePort (/game-wow)"
+gooka,Gooka: The Mystery of Janatris,pc,installed,standalone,P2,script,"Verified working on Bazzite OS (/game-gooka)"
+red_dead_redemption,Red Dead Redemption,pc,watchlist,unowned,P1,umu,"Offline community rebalance preservation target"
+red_dead_redemption_2,Red Dead Redemption 2,pc,watchlist,unowned,P1,umu,"Offline community rebalance preservation target"

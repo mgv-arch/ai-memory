@@ -1,75 +1,49 @@
 ---
 name: gaming-optimization
-description: Use ONLY when explicitly invoked with /gaming-optimization or when working specifically on The Witcher 3: Wild Hunt — Remastered (v5.01b) settings for couch gamepad gameplay on a TCL 55R655 TV and Samsung HW-Q800A soundbar. Do not activate for unrelated topics.
+description: Use ONLY when explicitly invoked with /gaming-optimization or when tuning Bazzite Linux gaming performance, 4K HDR 60+ FPS fluidity, Xbox Series X-quiet LACT thermal/fan stealth, Wine/Proton/umu-run/winetricks/DXVK/Vulkan/Wayland/Gamescope/vkBasalt setup, graphics diminishing-returns settings, or MangoHud 1%/0.1% low benchmarking. Pairs with /gaming-pc. Do not activate for unrelated topics.
 ---
 
-# The Witcher 3: Wild Hunt — Remastered (v5.01b) Couch Optimization — Ground Truth
+# Bazzite 4K HDR Stealth Gaming Optimization Playbook ("How You Tune")
 
-  * **Last Updated:** 2026-12-14
+- **Last Updated:** 2026-12-14
+- **Inherits:** Physical rig, KDE HDR (`940`/`200` nits), HW-Q800A eARC, and KWin zoom hardware from `/gaming-pc`.
 
-## Hard Constraints [LOCKED]
+## Non-Negotiable Experience Targets [LOCKED]
 
-  * Target game build: *The Witcher 3: Wild Hunt — Remastered* `v 5.01b`.
-  * Target hardware/playstyle: Couch gameplay with Xbox Series X controller, **TCL 55R655** (55-inch Mini-LED QLED) TV, and **Samsung HW-Q800A** soundbar (3.1.2ch + `PS-WA85B` sub, wired `PC -> TV HDMI 2.1 -> eARC -> HW-Q800A`, 8ch/7.1 LPCM).
-  * Frame-rate lock: Prioritize buttery-smooth **60 FPS** (`Performance Mode` mandatory; do not use 30 FPS Ray Tracing mode).
-  * Visual clarity rule: Disable all artificial camera/blur filters (`Motion Blur`, `Blur`, `Depth of Field`, `Chromatic Aberration`, `Vignetting`, `Camera Lens Effects`), while retaining Patch 5.01 atmospheric lighting (`Bloom` and `Light Shafts` `ON`).
-  * Gameplay philosophy: Developer-intended next-gen Remastered authenticity balanced with smooth, low-friction couch quality of life.
-  * UI/TV readability rule: Use `LARGE` HUD/subtitles for couch viewing, minimize exploration clutter via Dynamic HUD, and dial back HUD opacity to prevent dark-room Mini-LED blooming.
+- **4K HDR 60+ FPS Fluidity:** Target **4K (`3840x2160`)**, rock-solid **60+ FPS** inside the 60-120 Hz VRR window, prioritizing flat frame-time graphs and high **1% / 0.1% lows** over vanity peak FPS. Never accept stutter or 30 FPS modes.
+- **Xbox Series X-Level Stealth Acoustics & Thermals:** Maintain whisper-quiet living-room fan acoustics via **LACT `Gaming Stealth` (`100W` GPU cap, ~`68C`)** as the daily ceiling. Only raise GPU power toward `125-140W` if it unlocks a clean 60 FPS lock without loud fan ramp or diminishing returns.
+- **Visual Clarity Over Smudge:** Always disable artificial camera/blur filters (`Motion Blur`, `Blur`, `Depth of Field`, `Chromatic Aberration`, `Vignetting`, `Film Grain`, `Lens Dirt/Droplets`). Retain clean atmospheric lighting (`Light Shafts`, subtle `Bloom` ~`0.25`) that pops on Mini-LED without lifting black levels.
+- **Zero Diminishing Returns:** Dial back ultra-costly, low-visual-payoff settings (Ultra shadows, maxed volumetrics, heavy SSR/water, stacked RT) first to maximize visual fidelity per watt and preserve 1% lows.
+- **Bazzite Immutability & Reversibility:** Never pollute host OS via unnecessary `rpm-ostree` layering. Isolate each game in its own prefix (`<game>/prefix`) and take a Btrfs `cp --reflink=auto` snapshot before risky runtime, DLL, or mod changes.
 
-## Verified Environment, Specs & Configs
+## Linux / Bazzite Runtime & API Stack
 
-  * **Build & Menus**
-    * Game version: `The Witcher 3: Wild Hunt — Remastered v 5.01b` `[verified: 2026-12-11]`
-    * Settings menu categories: `SOUND`, `CONTROLS`, `CONTROLLER SCHEME`, `GAMEPLAY`, `DISPLAY`, `LANGUAGE`, `ACCESSIBILITY`, `INSTALLED`, `BACK` `[verified: 2026-12-11]`
-    * Fresh Start difficulties: `JUST THE STORY!`, `STORY AND SWORD!`, `BLOOD AND BROKEN BONES!` (highlighted; caption: `"You're a Seasoned, Demanding Gamer"`), `DEATH MARCH!` `[verified: 2026-12-11]`
-  * **Hardware & System Pipeline (TCL 55R655 + Samsung HW-Q800A)**
-    * TV panel: `TCL 55R655` (55-inch Mini-LED QLED, ~`1,300` nits peak brightness) `[verified: 2026-12-11]`
-    * Wiring: `PC (HDMI 2.1) -> TCL 55R655 HDMI port 1 or 2 (4K @ 120Hz + VRR) -> TV eARC -> Samsung HW-Q800A HDMI TO TV (eARC/ARC)` `[verified: 2026-12-14]`
-    * System video flags: `VRR = ON`, `ALLM = ON` (auto-triggers TV Game Mode) `[verified: 2026-12-11]`
-    * System audio output: `7.1 / 8ch Uncompressed LPCM` over eARC (HW-Q800A `LPCM 8Ch` supported; avoid spatial formats such as Dolby Atmos that muffle dialogue; use Q800A `CENTER LEVEL` / `AVA` if extra vocal lift is needed) `[verified: 2026-12-14]`
-  * **SOUND**
-    * `Dynamic Range`: `Home Theater` `[verified: 2026-12-11]`
-    * `Master Volume`: `100`; `Dialogue Volume`: `100`; `Music Volume`: `75` (acceptable range `75–80`) `[verified: 2026-12-11]`
-  * **CONTROLS & CONTROLLER SCHEME**
-    * `Movement Response`: `Alternative`; `Controller Vibration`: `ON`; `Hold to Sprint`: `OFF` (stick-click to sprint); `Quick Sign Casting`: `ON` (hold `RT` + `A`/`B`/`X`/`Y`) `[verified: 2026-12-11]`
-  * **GAMEPLAY & DIFFICULTY**
-    * Recommended difficulty: `BLOOD AND BROKEN BONES!` (authentic Bestiary/Sign/alchemy balance without one-hit-kill tedium); strict survival alternative: `DEATH MARCH!` (meditation does not heal) `[verified: 2026-12-11]`
-    * `Auto-Apply Oils` / `Automatically Apply Blade Oils`: `ON`; `Grouped Nearby Loot`: `ON`; `Enemy Upscaling`: `ON` (temporarily set `OFF` for known bugged encounters: Djinn, rat swarms) `[verified: 2026-12-11]`
-  * **DISPLAY & POST-PROCESSING**
-    * `Graphics/Performance Mode`: `Performance Mode` (`60 FPS`, VRR-assisted) `[verified: 2026-12-11]`
-    * `HDR Peak Brightness`: `1300` (nits); `HDR Paper White`: `250–300` `[verified: 2026-12-11]`
-    * `Light Shafts`: `ON` (Patch 5.01 volumetric god rays; negligible FPS cost); `Bloom`: `ON` (clean with local dimming) `[verified: 2026-12-11]`
-    * `Motion Blur`: `OFF`; `Blur`: `OFF`; `Depth of Field`: `OFF`; `Chromatic Aberration`: `OFF`; `Vignetting`: `OFF`; `Camera Lens Effects`: `OFF` `[verified: 2026-12-11]`
-    * `Exploration Camera`: `Close`; `Combat Camera`: `Close` `[verified: 2026-12-11]`
-  * **INTERFACE / HUD**
-    * `Hide Minimap During Exploration`: `ON`; `Hide Objectives During Exploration`: `ON` (reappear via Witcher Senses) `[verified: 2026-12-11]`
-    * `Action Log`: `OFF`; `Control Hints`: `OFF`; `Show Herbs on Minimap`: `OFF`; `Show Undiscovered POIs on Minimap`: `OFF`; hide corpse icons on minimap `[verified: 2026-12-11]`
-    * `Enemy Health Bars` / `Boss Health Bars`: `ON`; `HUD Size`: `LARGE`; `Subtitle Size`: `LARGE`; `HUD Backgrounds`: `OFF`; `HUD Opacity / HDR Brightness`: `70–80%` `[verified: 2026-12-11]`
-  * **ACCESSIBILITY (v5.01b)**
-    * Essential QoL toggles: `Toggle Witcher Sense = ON` (single `LT` click), `Witcher Senses Fish-Eye Effect = OFF`, `Automatically Apply Blade Oils = ON`, `Quick Corpse Looting = ON`, `Ignore Item Weight = ON`, `Unlimited Item Durability = ON` `[verified: 2026-12-11]`
-    * Optional toggles: `Color-Blind Friendly Witcher Senses` (as needed), `Manual Sword Draw/Sheathing` (optional manual override) `[verified: 2026-12-11]`
-    * Optional `Bard's Ballad` preset (`Settings > Accessibility`, changeable anytime): enables `Vitality Regeneration Boost` (default `<50%` Vitality threshold, `50` multiplier), `Infinite Breath = ON`, `Faster Boats = ON`, `Unlimited Boat Durability = ON`, plus `Toggle Witcher Sense`, `Ignore Item Weight`, and `Unlimited Item Durability` `[verified: 2026-12-11]`
+- **Runners & Prefixes:** Launch standalone Windows games via `umu-run` + pinned `GE-Proton11-14` (`UMU_RUNTIME_UPDATE=0` offline; `1` only during initial installer runs). Use `winetricks` selectively inside isolated prefixes (e.g. `corefonts`, needed runtimes) after snapshotting.
+- **Graphics APIs:**
+  - **Native Vulkan (RADV):** Preferred when stable and fast (minimal CPU overhead, clean pacing).
+  - **DirectX 12 (`vkd3d-proton`):** Use when leveraging RDNA 4 **FSR 4** (`PROTON_FSR4_UPGRADE=1`) or DX12-only features.
+  - **DirectX 9 / 10 / 11 (`DXVK` -> Vulkan):** Default high-speed translation via GE-Proton.
+  - **Legacy DX8 / DDraw:** Wrap via `dgVoodoo2` + `DXVK` (`WINEDLLOVERRIDES`).
+- **Compositor Routing (Direct Wayland vs. Gamescope):**
+  - **Direct KWin Wayland (`PROTON_ENABLE_WAYLAND=1`, `gamescope.enabled=false`):** Prefer for modern 3D/ARPG titles when nested Gamescope hurts 1%/0.1% lows or flattens HDR. When bypassing Gamescope in EonPlay, also set `gamescope.hdr=false` to avoid injecting HDR env vars unexpectedly.
+  - **Gamescope (`-w 3840 -h 2160 -W 3840 -H 2160`):** Use when integer scaling, Auto-HDR (`--hdr-itm-enabled`), isolated resolution/refresh locks, or cursor containment is required. Never force `PROTON_ENABLE_WAYLAND=1` inside Gamescope.
+- **Post-Processing (`vkBasalt`):** Offline / classic games ONLY (subtle `CAS` sharpening + `SMAA`). Strictly forbidden on online or anti-cheat clients (never inject ReShade, OptiScaler DLL swaps, or `vkBasalt` into live-service games).
+- **Idle & Power Hygiene:** Wrap launches with `kde-inhibit --power --screenSaver` (fallback `systemd-inhibit --what=idle:sleep`) so KDE never dims HDR during controller-only play.
 
-## Resolved Issues (Working Fixes Only)
+## Graphics Settings & Diminishing-Returns Triage (RX 9060 XT 16 GB)
 
-  * Muffled character dialogue on next-gen patches with HW-Q800A -> Use `7.1 / 8ch Uncompressed LPCM` over eARC (avoid Dolby Atmos spatial formats), set `Dynamic Range = Home Theater`, `Dialogue Volume = 100`, `Music Volume = 75`, and adjust HW-Q800A `CENTER LEVEL` (`+1` to `+3`) if needed.
-  * Blinding UI elements and Mini-LED blooming on TCL 55R655 in dark rooms -> Set `HDR Peak Brightness = 1300`, `HDR Paper White = 250–300`, `HUD Backgrounds = OFF`, and `HUD Opacity / HDR Brightness = 70–80%`.
-  * Smudgy panning, lens flare clutter, and artificial water droplets on 4K TV -> Disable `Motion Blur`, `Blur`, `Depth of Field`, `Chromatic Aberration`, `Vignetting`, and `Camera Lens Effects` while leaving `Light Shafts = ON` and `Bloom = ON`.
-  * Trigger finger fatigue and motion sickness during investigations -> Enable `Toggle Witcher Sense = ON` and set `Witcher Senses Fish-Eye Effect = OFF`.
-  * Heavy indoor movement and radial-menu combat interruptions on controller -> Set `Movement Response = Alternative`, `Quick Sign Casting = ON`, `Auto-Apply Oils = ON`, and `Grouped Nearby Loot` / `Quick Corpse Looting = ON`.
-  * Bugged extreme damage spikes with `Enemy Upscaling = ON` (Djinn, rat swarms) -> Temporarily toggle `Enemy Upscaling = OFF` for those specific encounters.
+- **HDR Calibration:** Use native HDR10 when clean (`940` nits KDE / `200-250` paper white, pitch-black Mini-LED bars, HUD opacity `70-80%`). If a game's native HDR is washed out or dims highlights (e.g. PoE 2), set in-game `HDR = OFF` and run calibrated SDR over KDE's HDR output.
+- **Upscaling (FSR 4) & Frame Generation:**
+  - **FSR 4 (RDNA 4 ML):** Primary 4K upscaler (`PROTON_FSR4_UPGRADE=1` on DX12; **Quality** or **Balanced**, sharpness `0.20-0.30`).
+  - **Frame Generation (FSR 3.1 FG):** Single-player/cinematic games ONLY when base FPS >= `50-60` so couch gamepad latency stays snappy; keep OFF in fast-reaction or online games.
+- **Textures, Filtering & AA:** Leverage **16 GB VRAM** for **High/Ultra 4K textures** without VRAM-spill stutter (watch 128-bit / 320 GB/s bandwidth on heavy post-processing). Always force **`16x` Anisotropic Filtering** (`RADV_TEX_ANISO=16`, near-zero cost). Prefer FSR 4 Native AA / FSR 4 upscaling or clean TAA/SMAA; avoid temporal smear.
+- **Shadows, Volumetrics, Reflections & Shaders:** Drop **Shadows**, **Volumetrics/Fog**, **Water**, and **Screenspace Effects** from Ultra to Medium-High first (biggest 1% low & watt savings for minimal visual loss). Prefer **SSR / cube-map reflections** over costly RT reflections at 4K.
+- **Ray Tracing, GI & RTGI Reality Check:** At 4K within `100W` stealth (`140W` max), full Path Tracing or stacked RTGI + RT Reflections + RT Shadows will break 60 FPS. Default to clean rasterized **GI / SSGI + Light Shafts**, or enable **at most one selective RT effect** (e.g. RT Shadows or light RTGI) paired with FSR 4 Balanced/Performance ONLY if 1% lows hold near 60 FPS and fan noise stays stealth.
+- **VRR & Frame Cap:** Keep KDE `Vrr: Automatic`, in-game V-Sync `OFF`, Triple Buffering `OFF`, and cap FPS cleanly inside the VRR sweet spot (e.g. `60` or `72` FPS) for flat frame pacing and lower thermals.
+- **Voice-First Couch Audio:** Uncompressed 8ch/7.1 LPCM over eARC (avoid spatial/Atmos downmixes that muffle voices); Master/Dialogue `100`, SFX `85`, Music `65-75`.
 
-## Open Tasks & Active State
+## Iterative Benchmarking & Verification Loop
 
-  * Apply the verified Sound, Controls, Controller Scheme, Gameplay, Display, Interface/HUD, and Accessibility values inside `v 5.01b`.
-  * Confirm Fresh Start difficulty (`BLOOD AND BROKEN BONES!` currently highlighted) and begin playthrough.
-  * Decide whether to keep only individual Accessibility QoL toggles or enable the full `Bard's Ballad` preset.
-  * Visually dial in exact `HDR Paper White` (`250–300`) and `HUD Opacity` (`70–80%`) in dark-room lighting on the TCL 55R655.
-
-## Missing / Unconfirmed Items
-
-  * `[MISSING: TCL 55R655 on-TV Game Mode picture settings (Local Dimming, Color Temperature, Gamma, Dynamic Tone Mapping)]`
-  * `[MISSING: Final decision on individual Accessibility QoL toggles vs full Bard's Ballad preset]`
-  * `[MISSING: Final difficulty lock-in (BLOOD AND BROKEN BONES! vs DEATH MARCH!)]`
-  * `[MISSING: LANGUAGE submenu preferences and INSTALLED content list]`
-  * `[MISSING: Controller stick sensitivity and deadzone preferences]`
+1. **Baseline Capture:** Run MangoHud (`~/.config/MangoHud/MangoHud.conf`, stealth `no_display`, `Shift_L+F12` toggle HUD, `Shift_L+F2` toggle CSV log -> `/var/home/davidz/mangologs/`, skip `*_summary.csv`) on a repeatable heavy scene.
+2. **Evaluate 5 Metrics Together:** `Avg FPS`, `1% Low`, `0.1% Low`, `Frame Time P99 (ms)`, and `GPU Watts / Temp C / Fan Noise`.
+3. **Iterate One Lever at a Time:** API (DX12+FSR 4 vs. Vulkan) -> Compositor (Direct Wayland vs. Gamescope) -> Heavy shaders/shadows/volumetrics -> FPS cap (`60`/`72`) -> Lock config & snapshot prefix.
