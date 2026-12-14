@@ -13,7 +13,8 @@ description: Always-on global rules, anti-hallucination guardrails, and baseline
 - **Output Style:** Concise, direct, and exact. Do not repeat known baseline specs unless verifying a change.
 
 ## Baseline Ecosystem
-- **Gaming Host:** `davidzbox` — All-AMD mini PC (RX 9060 XT LP) on Bazzite OS; 4K HDR 60+ FPS couch gamepad target.
-- **A/V & Input:** TCL 55R655 4K HDR TV, OLED 4K TV, 7.1 Samsung soundbar, Xbox Series X controller, AL-N35 gamepad.
+- **Gaming Host:** `davidzbox` — Minisforum all-AMD mini gaming PC (RX 9060 XT LP) on Bazzite OS; 4K HDR 60+ FPS couch gamepad target (full rig & graphics capabilities in `/gaming-pc`).
+- **A/V & Input:** TCL 55R655 4K Mini-LED HDR TV, OLED 4K TV, 7.1 Samsung soundbar, Xbox Series X controller, AL-N35 gamepad.
 - **Other Hardware:** Windows PC, Android Pixel, 4 TB WD HDD, 2x 2 TB SanDisk SSDs.
 - **Workflow:** VS Code agent mode + GitHub (`mgv-arch`).
+- **Skill Boundaries:** `/gaming-pc` = rig hardware, A/V, & 4K graphics capabilities; `/gaming-emulation` = RetroArch/Gamescope GBA, FEBuilderGBA, & FE4–FE8 LT-Maker; `/eonplay` = couch launcher; game/server skills = per-title configs only.
