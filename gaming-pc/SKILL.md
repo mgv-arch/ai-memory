@@ -1,6 +1,6 @@
 ---
 name: gaming-pc
-description: Use ONLY when explicitly invoked with /gaming-pc or when working on davidzbox Minisforum AtomMan G1 Pro-89A6 all-AMD gaming PC hardware specs, Bazzite OS display/HDR/audio setup (TCL 55R655, 7.1 Samsung soundbar), controller/couch ergonomics, or 4K HDR 60+ FPS graphics expectations and RDNA 4 capability tuning (Vulkan, DX9-12, FSR 4, frame generation, ray tracing/GI/RTGI, shaders, shadows, lighting, AA, AF). Do not activate for unrelated topics.
+description: Use ONLY when explicitly invoked with /gaming-pc or when working on davidzbox Minisforum AtomMan G1 Pro-89A6 all-AMD gaming PC hardware specs, Bazzite OS display/HDR/audio setup (TCL 55R655, Samsung HW-Q800A eARC soundbar), controller/couch ergonomics, or 4K HDR 60+ FPS graphics expectations and RDNA 4 capability tuning (Vulkan, DX9-12, FSR 4, frame generation, ray tracing/GI/RTGI, shaders, shadows, lighting, AA, AF). Do not activate for unrelated topics.
 ---
 
 # Gaming PC Rig, A/V Setup & Graphics Capabilities — Ground Truth
@@ -11,6 +11,7 @@ description: Use ONLY when explicitly invoked with /gaming-pc or when working on
 - **Zero-Hallucination Specs Rule:** Never invent unverified peripheral/model numbers or paths; output `[MISSING FROM CONTEXT]` and ask.
 - **4K HDR 60+ FPS Stealth Priority:** Target crisp **4K (`3840x2160`)**, **60+ FPS** (60–120 Hz VRR window), strong 1%/0.1% lows, and quiet living-room acoustics (`100W` LACT `Gaming Stealth` daily cap; up to `140W` stock GPU TDP headroom when needed). Never trade 60 FPS fluidity for heavy 30 FPS Ray Tracing modes.
 - **Visual Clarity Over Post-Processing Smudge:** Disable artificial camera/blur filters (`Motion Blur`, `Blur`, `Depth of Field`, `Chromatic Aberration`, `Vignetting`, `Film Grain`, `Lens Dirt/Droplets`) while keeping clean atmospheric lighting (`Light Shafts`, subtle `Bloom`).
+- **A/V Wiring Lock (PC -> TV -> eARC):** Never route the PC through the HW-Q800A's HDMI-IN port (it only passes up to `4K@60Hz` and drops `4K@120Hz`/VRR). Keep `PC (HDMI 2.1) -> TCL 55R655 (HDMI 2.1) -> TV eARC -> HW-Q800A eARC`.
 - **Bazzite Immutability & Offline First:** Prefer Flatpak, Distrobox, `.venv`, and `umu-run` over `rpm-ostree` host layering; keep game setups store-agnostic with Btrfs reflink snapshots before risky edits.
 
 ## Verified Hardware, OS & A/V Pipeline [verified: 2026-12-14]
@@ -22,7 +23,7 @@ description: Use ONLY when explicitly invoked with /gaming-pc or when working on
 - **OS & Runtime Stack:** `ostree-image-signed:docker://ghcr.io/ublue-os/bazzite-deck:stable` (`45.20261207`), KDE Plasma 6.8 Wayland, Btrfs `/var/home` (`cp --reflink=auto` supported), `gamescope 3.17.0-ogc1+`, `umu-run`, pinned `~/.eonplay/runtimes/proton/GE-Proton11-14`, `libSDL2-2.0.so.0`, `kde-inhibit`, `systemd-inhibit`, Flatpak, Distrobox, MangoHud (`Shift_L+F12` HUD, `Shift_L+F2` CSV -> `/var/home/davidz/mangologs/`).
 - **Primary Display:** **TCL 55R655** (55" 4K Mini-LED QLED HDR10, 120 Hz, HDMI 2.1 ports 1–2 with VRR/ALLM, Game Mode `ON`, Local Contrast `High`, TV Brightness `Brighter`, ~1,300 nits panel peak).
 - **KDE Display / HDR Calibration:** `3840x2160@120` (`output.HDMI-A-1`), `Vrr: Automatic`, `Overscan: 0`, Brightness `100%`, `HDR: enabled`, `uMaxLum: 940 cd/m²`, `uRefLum: 200 cd/m²`, `100%` SDR gamut wideness, `Assume Windows HDR applications are calibrated for this screen` = `Checked`.
-- **Audio:** **7.1 Samsung Soundbar** (`[MISSING: exact model & eARC/passthrough wiring]`) on PipeWire sink `alsa_output.pci-0000_03_00.1.hdmi-surround71-extra2` (`s32le 8ch 48000Hz`, `Navi 48 HDMI/DP Audio Controller Digital Surround 7.1 (HDMI 3)`), `7.1 Uncompressed` LPCM preferred (voice-first mix: Master/Dialogue `100`, Music `65–75`).
+- **Audio & Wiring:** **Samsung HW-Q800A** (3.1.2ch bar + `PS-WA85B` 160W wireless subwoofer, 330W total; supports `LPCM 8Ch`, Dolby TrueHD/Atmos, DTS-HD MA/DTS:X; optional `SWA-9500S` rear kit for 5.1.4ch). Wired `PC (HDMI 2.1) -> TCL 55R655 -> TV eARC -> HW-Q800A HDMI TO TV (eARC/ARC)` (TV eARC ON / Passthrough). PipeWire sink: `alsa_output.pci-0000_03_00.1.hdmi-surround71-extra2` (`s32le 8ch 48000Hz`, 7.1/8ch Uncompressed LPCM). Q800A tuning: `GAME PRO` or `SURROUND` (3.1.2ch) / `STANDARD` (unprocessed + 7-band EQ), `CENTER LEVEL` (`-6..+6`) & `AVA` for dialogue clarity, `WOOFER` (`-12, -6..+6`), `SYNC` (`0–300 ms`); auto-powers down after 18 min with no signal; voice-first in-game mix (Master/Dialogue `100`, Music `65–75`).
 - **Controllers & Couch Ergonomics:** Xbox Series X controller + AL-N35 gamepad (XInput/Xbox mode; `A` Confirm / `B` Back; rear `M1`/`M2` remappable 1:1 via `M`+paddle or `AOLION GO`); `kde-inhibit --power --screenSaver` blocks idle HDR dimming; KWin GPU magnifier (`gamepad-zoom.service` + `zoom-cursor-shield.py`, `WantedBy=plasma-workspace.target`) for couch UI text readability.
 - **Secondary Display:** 4K OLED smart TV (`[MISSING: brand/model]`, lossless 4K HDR Plex target).
 
@@ -43,6 +44,6 @@ description: Use ONLY when explicitly invoked with /gaming-pc or when working on
 - **Ray Tracing, GI & RTGI (4K Reality Check):** 16 GB VRAM avoids RT OOM crashes, but 2048 SPs / 128-bit bus at `100W` stealth (or `140W` stock) cannot hold 60 FPS with full **Path Tracing** or stacked **RTGI + RT Reflections + RT Shadows** at 4K. Default to rasterized **GI / SSGI** + **Light Shafts**, or enable **one selective RT effect** (e.g., RT Shadows or light RTGI) with FSR 4 Balanced/Performance (and optionally raising LACT cap toward `125–140W`) ONLY if 1% lows hold near 60 FPS.
 
 ## Missing / Unconfirmed Minor Peripheral Details
-- `[MISSING: Exact 7.1 Samsung soundbar model number & HDMI wiring (PC->TV->eARC vs. PC->Soundbar->TV)]`
 - `[MISSING: Exact secondary 4K OLED smart TV brand/model]`
 - `[MISSING: External drive mount paths when 4 TB WD HDD / 2x 2 TB SanDisk SSDs are attached]`
+- `[MISSING: Whether optional SWA-9500S wireless rear speakers are paired with the HW-Q800A (default assumed: bar + PS-WA85B sub only)]`

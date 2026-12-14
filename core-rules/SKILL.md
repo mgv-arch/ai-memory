@@ -14,7 +14,7 @@ description: Always-on global rules, anti-hallucination guardrails, and baseline
 
 ## Baseline Ecosystem
 - **Gaming Host:** `davidzbox` — MINISFORUM AtomMan G1 Pro-89A6 (Ryzen 9 8945HX 16C/32T, 32 GB DDR5, RX 9060 XT 16 GB) on Bazzite OS (`bazzite-deck:stable`); 4K HDR 60+ FPS couch gamepad target (full rig & graphics matrix in `/gaming-pc`).
-- **A/V & Input:** TCL 55R655 4K Mini-LED HDR TV, OLED 4K TV, 7.1 Samsung soundbar, Xbox Series X controller, AL-N35 gamepad.
+- **A/V & Input:** TCL 55R655 4K Mini-LED HDR TV (HDMI 2.1) -> eARC -> Samsung HW-Q800A soundbar (3.1.2ch + PS-WA85B sub, LPCM 8ch); OLED 4K TV; Xbox Series X controller, AL-N35 gamepad.
 - **Other Hardware:** Windows PC, Android Pixel, 1 TB internal NVMe (+1 open M.2 slot), 4 TB WD HDD, 2x 2 TB SanDisk SSDs.
 - **Workflow:** VS Code agent mode + GitHub (`mgv-arch`).
 - **Skill Boundaries:** `/gaming-pc` = rig hardware, A/V, & 4K graphics capabilities; `/gaming-emulation` = RetroArch/Gamescope GBA, FEBuilderGBA, & FE4–FE8 LT-Maker; `/eonplay` = couch launcher; game/server skills = per-title configs only.
